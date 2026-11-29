@@ -1,0 +1,23 @@
+Rapporto Mensile sul Sistema Elettrico
+Giugno 2026
+Bilancio Energia
+[GWh] Giugno 2026 Giugno 2025 % 26/25 Gen-Giu 26 Gen-Giu 25 % 26/25
+Idrico Rinnovabile 3.827 5.019 -23,7% 17.793 22.323 -20,3%
+Pompaggio in produzione (2) 140 130 7,5% 942 925 1,8%
+Termica 11.897 11.015 8,0% 72.271 71.585 1,0%
+di cui Bioenergie 1.198 1.308 -8,4% 7.365 7.895 -6,7%
+di cui Carbone 161 237 -32,2% 1.045 1.492 -29,9%
+Geotermica 415 424 -2,1% 2.562 2.625 -2,4%
+Eolica 1.188 1.227 -3,2% 12.978 11.151 16,4%
+Fotovoltaica 6.547 5.659 15,7% 26.294 22.058 19,2%
+Accumuli stand alone 167 102 63,7% 1.179 500 135,8%
+Totale produzione netta 24.181 23.576 2,6% 134.018 131.167 2,2%
+Assorbimento accumuli stand alone 194 117 65,8% 1.350 570 136,8%
+Energia destinata ai pompaggi 200 186 7,5% 1.345 1.321 1,8%
+Totale produzione netta al consumo 23.787 23.273 2,2% 131.323 129.276 1,6%
+di cui FER (3) 13.175 13.637 -3,4% 66.992 66.052 1,4%
+di cui non FER 10.612 9.636 10,1% 64.332 63.224 1,8%
+Importazione 4.570 4.708 -2,9% 27.375 26.123 4,8%
+Esportazione 323 439 -26,4% 2.027 2.505 -19,1%
+Saldo estero 4.247 4.269 -0,5% 25.348 23.618 7,3%
+Richiesta di Energia elettrica (1) 28.034 27.542 1,8% 156.671 152.894 2,5%

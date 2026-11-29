@@ -1,0 +1,20 @@
+# Anomalie già note nello storico importato dall'Excel (gen 2017 - ott 2026).
+# Non bloccano validate.py: vengono mostrate come warning.
+# Identità (vedi scripts/validate.py):
+#   1 somma delle fonti = produzione totale netta
+#   2 produzione totale netta - pompaggi - assorbimento accumuli = produzione netta al consumo
+#   3 FER = idrico rinnovabile + biomasse + geotermica + eolica + fotovoltaica
+# I mesi nuovi che arrivano dai PDF NON devono comparire qui: se un'identità fallisce il workflow si ferma.
+eccezioni:
+  - da: "2021-01"
+    a: "2021-01"
+    identita: [1, 3]
+    nota: "Scarto di +30 GWh su produzione totale e FER: probabile refuso su una fonte FER. Il PDF gen 2021 (valori originali) è coerente: il refuso è nei valori rivisti, serve il rapporto gen 2022."
+  - da: "2021-07"
+    a: "2021-07"
+    identita: [1]
+    nota: "Scarto di -96 GWh; pompaggio in produzione = 10 GWh sembra un refuso (negli altri mesi 100-200). Da verificare con i PDF lug 2021 / lug 2022."
+  - da: "2023-10"
+    a: "2024-09"
+    identita: [1, 2]
+    nota: "Scarti di 1-16 GWh legati all'introduzione degli accumuli stand alone (probabilmente non ancora inclusi nei totali Terna)."

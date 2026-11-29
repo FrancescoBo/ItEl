@@ -1,0 +1,22 @@
+Bilancio Mensile dell’Energia Elettrica in Italia 2026
+[GWh] gen feb mar apr mag giu lug ago set ott nov dic Totale
+Idrico Rinnovabile 2.503 2.642 2.668 2.886 3.266 3.827 3.592 3.051 24.435
+Pompaggio in Produzione(2) 128 76 125 244 229 140 113 147 0 0 0 0 1.202
+Nel 2026, la produzione
+Termica 17.237 12.822 12.122 8.909 9.284 11.897 15.268 14.069 0 0 0 0 101.608
+di cui Bioenergie 1.164 1.213 1.349 1.186 1.255 1.198 1.267 1.198 0 0 0 0 9.830 totale netta risulta in
+di cui Carbone 145 208 215 159 158 161 212 267 0 0 0 0 1.525 aumento (+4,5%)
+Geotermica 445 396 451 430 425 415 424 430 0 0 0 0 3.416 rispetto allo stesso
+Eolica 2.999 2.772 1.935 1.938 2.146 1.188 1.465 1.140 0 0 0 0 15.583
+Fotovoltaica 1.762 2.589 4.004 5.378 6.014 6.547 6.709 6.153 0 0 0 0 39.156 periodo del 2025.
+Accumuli stand alone 185 179 212 242 194 167 146 161 0 0 0 0 1.486
+Produzione Totale Netta 25.259 21.476 21.517 20.027 21.558 24.181 27.717 25.151 0 0 0 0 186.886
+Assorbimento accumuli stand alone 213 203 240 276 224 194 173 185 0 0 0 0 1.708
+Energia destinata ai pompaggi 183 108 178 349 327 200 162 210 0 0 0 0 1.717
+Produzione Totale Netta al Consumo 24.863 21.165 21.099 19.402 21.007 23.787 27.382 24.756 0 0 0 0 183.461
+di cui FER(3) 8.873 9.612 10.407 11.818 13.106 13.175 13.457 11.972 0 0 0 0 92.420
+di cui non FER 15.990 11.553 10.692 7.584 7.901 10.612 13.925 12.784 0 0 0 0 91.041
+Importazione 3.775 4.417 5.629 4.775 4.209 4.570 5.323 4.452 0 0 0 0 37.150
+Esportazione 597 227 214 288 378 323 250 324 0 0 0 0 2.601
+Saldo Estero 3.178 4.190 5.415 4.487 3.831 4.247 5.073 4.128 0 0 0 0 34.549
+Richiesta di Energia elettrica (1) 28.041 25.355 26.514 23.889 24.838 28.034 32.455 28.884 0 0 0 0 218.010

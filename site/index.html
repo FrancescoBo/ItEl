@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilancio elettrico italiano · dati Terna</title>
+  <meta name="description" content="Dashboard sul bilancio elettrico italiano: produzione per fonte, FER, import/export e richiesta, dai Rapporti mensili Terna.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <div>
+        <h1>Bilancio elettrico italiano</h1>
+        <p class="meta" id="meta" aria-live="polite">Caricamento dati…</p>
+      </div>
+      <button type="button" class="btn theme" id="theme-btn" aria-label="Cambia tema">Tema: auto</button>
+    </div>
+    <nav class="wrap tabs" id="tabs" aria-label="Schede"></nav>
+  </header>
+
+  <main class="wrap" id="app" tabindex="-1">
+    <noscript>Questa pagina richiede JavaScript per mostrare i grafici. I dati sono scaricabili in <a href="data/bilancio_mensile_wide.csv">CSV</a>.</noscript>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Dati: <a href="https://www.terna.it/it/sistema-elettrico/pubblicazioni/rapporto-mensile">Terna, Rapporto mensile sul Sistema Elettrico</a>. Elaborazione propria; i dati più recenti sono provvisori e soggetti a revisione.</p>
+  </footer>
+
+  <script src="js/vendor/echarts.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
