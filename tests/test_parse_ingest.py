@@ -143,3 +143,17 @@ def test_pagina_storico_annuale_non_e_la_tabella_del_mese():
     from scripts.parse_report import _intestazione
 
     assert _intestazione((_FX / "storico_annuale_agosto_2026.txt").read_text()) is None
+
+
+def test_pdf_sovrascrive_sempre_l_excel_anche_dello_stesso_mese(parsed):
+    df = _df([("2026-06", "eolica", 1.0, "excel_seed", "2026-11-29"), ("2025-06", "eolica", 2.0, "excel_seed", "2026-11-29")])
+    nuovo, log = applica(df, parsed, oggi="2026-12-01")
+    e = nuovo[nuovo.voce == "eolica"].set_index("mese").gwh
+    assert e["2026-06"] == parsed.valori["eolica"] and e["2025-06"] == parsed.valori_prec["eolica"]
+    assert len(log) == 2
+
+
+def test_pdf_piu_vecchio_non_sovrascrive_pdf_piu_recente_stesso_mese(parsed):
+    df = _df([("2026-06", "eolica", 7.0, "pdf:2026-07", "2026-11-29")])      # il rapporto di luglio ha rivisto giugno
+    nuovo, log = applica(df, parsed)
+    assert nuovo[(nuovo.mese == "2026-06") & (nuovo.voce == "eolica")].iloc[0].gwh == 7 and len(log) == 0

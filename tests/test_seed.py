@@ -2,7 +2,7 @@
 import openpyxl
 import pytest
 
-from scripts.common import ROW_TO_VOCE, SOURCE_XLSX, load_long, load_wide
+from scripts.common import ROW_TO_VOCE, SOURCE_XLSX, load_long, load_wide, load_wide_excel
 
 
 @pytest.fixture(scope="module")
@@ -11,7 +11,7 @@ def ws():
 
 
 def test_ogni_cella_dell_excel_e_nel_csv(ws):
-    wide = load_wide()
+    wide = load_wide_excel()   # i valori poi rivisti da un PDF tornano a quelli dell'Excel (vedi revisioni_log)
     n = 0
     for col in range(2, ws.max_column + 1):
         d = ws.cell(1, col).value

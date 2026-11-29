@@ -2,14 +2,14 @@
 import pandas as pd
 import pytest
 
-from scripts.common import load_wide
+from scripts.common import load_wide_excel
 from scripts.compute import FONTI, calcola, prima_finestra_piena
 from scripts.confronto_excel import EXCEL_LAG, confronta
 
 
 @pytest.fixture(scope="module")
 def wide():
-    return load_wide()
+    return load_wide_excel()
 
 
 @pytest.fixture(scope="module")
