@@ -70,6 +70,24 @@ def load_long() -> pd.DataFrame:
     return pd.read_csv(CSV_PATH, dtype={"mese": str, "voce": str, "fonte": str, "data_estrazione": str})
 
 
+def load_wide_excel() -> pd.DataFrame:
+    """Formato largo con i soli valori dell'Excel originale: le celle poi riviste da un PDF tornano al valore
+    di partenza (da data/revisioni_log.csv). Serve ai test e al confronto con l'Excel."""
+    df = load_long()
+    ultimo = df.loc[df.fonte == "excel_seed", "mese"].max()
+    # righe sovrascritte da un PDF con lo stesso valore non finiscono nel log: sono comunque celle dell'Excel
+    seed = df[(df.fonte == "excel_seed") | (df.mese <= ultimo)].copy()
+    if REVISIONI_PATH.exists():
+        log = pd.read_csv(REVISIONI_PATH, dtype={"mese": str, "voce": str})
+        orig = log[log.fonte_vecchia == "excel_seed"].drop_duplicates(["mese", "voce"], keep="first")
+        chiavi = set(zip(orig.mese, orig.voce))
+        seed = seed[[(m, v) not in chiavi for m, v in zip(seed.mese, seed.voce)]]
+        orig = orig.rename(columns={"valore_vecchio": "gwh"})[["mese", "voce", "gwh"]]
+        orig["fonte"], orig["data_estrazione"] = "excel_seed", ""
+        seed = pd.concat([seed, orig], ignore_index=True)
+    return load_wide(seed)
+
+
 def load_wide(df_long: pd.DataFrame | None = None) -> pd.DataFrame:
     """Formato largo: indice = primo giorno del mese, colonne = voci (GWh), NaN se mancante."""
     if df_long is None:

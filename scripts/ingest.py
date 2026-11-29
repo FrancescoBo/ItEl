@@ -5,11 +5,8 @@ Uso:  python -m scripts.ingest data/raw/pdf/2026-11.pdf [--dry-run]
 
 Regola delle revisioni: per ogni (mese, voce) vince il dato del rapporto più recente.
 - fonte "pdf:YYYY-MM" = rapporto di quel mese; il rapporto di un mese riporta anche lo stesso mese dell'anno prima.
-- i valori importati dall'Excel ("excel_seed") sono considerati provenienti dal rapporto del mese stesso.
 - parità di rapporto: vince il PDF (è la fonte primaria); un PDF più vecchio non sovrascrive mai uno più nuovo.
-- ECCEZIONE: un rapporto di un mese già presente nello storico Excel NON modifica i dati (l'Excel mescola
-  valori originali e rivisti, la sua provenienza non è ricostruibile): viene solo confrontato e le differenze
-  vanno in data/confronto_pdf.csv. Per forzare la sovrascrittura: --forza.
+- i valori dell'Excel ("excel_seed") sono la fonte con priorità più bassa: qualunque PDF li sovrascrive.
 Ogni valore cambiato finisce in data/revisioni_log.csv.
 """
 from __future__ import annotations
@@ -28,8 +25,8 @@ LOG_COLUMNS = ["mese", "voce", "valore_vecchio", "valore_nuovo", "fonte_vecchia"
 
 
 def mese_report(fonte: str, mese: str) -> str:
-    """Mese del rapporto da cui proviene un valore."""
-    return fonte.split(":", 1)[1] if fonte.startswith("pdf:") else mese
+    """Mese del rapporto da cui proviene un valore ("0000-00" = Excel, sempre superato da un PDF)."""
+    return fonte.split(":", 1)[1] if fonte.startswith("pdf:") else "0000-00"
 
 
 def applica(df: pd.DataFrame, parsed: Parsed, oggi: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -58,20 +55,6 @@ def applica(df: pd.DataFrame, parsed: Parsed, oggi: str | None = None) -> tuple[
     return df, pd.DataFrame(log, columns=LOG_COLUMNS)
 
 
-def confronta(df: pd.DataFrame, parsed: Parsed) -> pd.DataFrame:
-    """Differenze (> 0,5 GWh) fra i valori del PDF e quelli già nel dataset, per mese corrente e anno prima."""
-    dd = {(r.mese, r.voce): (r.gwh, r.fonte) for r in df.itertuples()}
-    righe = []
-    for mese, valori in ((parsed.mese, parsed.valori), (parsed.mese_prec, parsed.valori_prec)):
-        for voce, v in valori.items():
-            old = dd.get((mese, voce))
-            if old is None:
-                righe.append((parsed.mese, mese, voce, None, v, None))
-            elif abs(old[0] - v) > 0.5:
-                righe.append((parsed.mese, mese, voce, old[0], v, old[1]))
-    return pd.DataFrame(righe, columns=["rapporto", "mese", "voce", "gwh_dataset", "gwh_pdf", "fonte_dataset"])
-
-
 def controlla_completezza(parsed: Parsed, df: pd.DataFrame) -> tuple[list[str], list[str]]:
     """(errori, avvisi). Errore: voci mancanti nel PDF. Avviso: cumulato da gennaio diverso dalla somma dei mesi
     già presenti (può dipendere da revisioni dei mesi precedenti, per questo non blocca)."""
@@ -92,7 +75,6 @@ def main(argv=None) -> int:
     ap.add_argument("pdf", nargs="*")
     ap.add_argument("--nuovi", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--forza", action="store_true", help="sovrascrive anche mesi già presenti dall'Excel")
     args = ap.parse_args(argv)
 
     df = load_long()
@@ -104,7 +86,7 @@ def main(argv=None) -> int:
         print("Nessun PDF nuovo da acquisire.")
         return 0
 
-    logs, confronti = [], []
+    logs = []
     for path in pdfs:
         try:
             parsed = parse_pdf(path)
@@ -115,12 +97,6 @@ def main(argv=None) -> int:
         if m and m.group(1) != parsed.mese:
             print(f"[ERRORE] {path}: il nome file indica {m.group(1)} ma il PDF è di {parsed.mese}", file=sys.stderr)
             return 1
-        if not args.forza and ((df.mese == parsed.mese) & (df.fonte == "excel_seed")).any():
-            diff = confronta(df, parsed)
-            print(f"{path}: rapporto {parsed.mese} già nello storico Excel: confronto senza modifiche, "
-                  f"{len(diff)} differenze (--forza per sovrascrivere)")
-            confronti.append(diff)
-            continue
         df, log = applica(df, parsed)
         errori, avvisi = controlla_completezza(parsed, df)
         for a in avvisi:
@@ -132,8 +108,6 @@ def main(argv=None) -> int:
         logs.append(log)
         print(f"{path}: rapporto {parsed.mese} (pag. {parsed.pagina}), {len(parsed.valori)} voci, {len(log)} valori rivisti")
 
-    if confronti and not args.dry_run:
-        pd.concat(confronti).to_csv(CSV_PATH.parent / "confronto_pdf.csv", index=False)
     log = pd.concat(logs) if logs else pd.DataFrame(columns=LOG_COLUMNS)
     if args.dry_run:
         print("--dry-run: nessun file scritto")

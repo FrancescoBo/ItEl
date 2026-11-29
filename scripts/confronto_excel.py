@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 import openpyxl
 import pandas as pd
 
-from .common import ROOT, SOURCE_XLSX, load_wide
+from .common import ROOT, SOURCE_XLSX, load_wide_excel
 from .compute import FER_FONTI, FONTI, ROLL_VOCI, calcola
 
 EXCEL_LAG = 13  # lag realmente usato dalle formule yoy dell'Excel
@@ -51,7 +51,7 @@ class Esito:
 
 def confronta(xlsx=SOURCE_XLSX, wide: pd.DataFrame | None = None) -> list[Esito]:
     ws = openpyxl.load_workbook(xlsx, data_only=True)["Report mensili"]
-    wide = load_wide() if wide is None else wide
+    wide = load_wide_excel() if wide is None else wide
     res = calcola(wide, yoy_lag=EXCEL_LAG)
     esiti = []
     for nome, chiave, riga0, colonne, scala, tol, lag in SPEC:
