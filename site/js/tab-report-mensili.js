@@ -50,8 +50,8 @@ export async function mount(root, D) {
     {
       id: "g4", title: "Variazione mensile delle quote di produzione totale netta [punti percentuali], 12 mesi mobili",
       sub: "Quota di ogni fonte sulla produzione totale netta (somme mobili): differenza rispetto al mese precedente.",
-      unit: "pp", gasNote: GAS_NOTE, series: bars(STACK_ORDER, D.delta_quote_mom_pp),
-      note: "A dicembre 2022 il salto tra «gas» e carbone è una riclassificazione (da quel mese il carbone è separato su tutta la finestra), non un cambiamento reale.",
+      unit: "pp", gasNote: GAS_NOTE, clipOutliers: true, series: bars(STACK_ORDER, D.delta_quote_mom_pp),
+      note: "A dicembre 2022 il salto tra «gas» e carbone è una riclassificazione (da quel mese il carbone è separato su tutta la finestra), non un cambiamento reale. Per rendere leggibili gli altri mesi la scala esclude quel mese: la sua barra è tagliata e i valori reali sono nel tooltip.",
     },
     {
       id: "g5", title: "Produzione totale netta per fonte [GWh/anno], 12 mesi mobili",

@@ -35,6 +35,28 @@ export function sliceRange(spec, months, from, to) {
   return { start, end, months: months.slice(start, end + 1), series: spec.series.map((s) => ({ ...s, data: s.data.slice(start, end + 1) })) };
 }
 
+// Scala per barre impilate con valori anomali (es. riclassificazione carbone/gas di dic 2022 nel grafico delle quote):
+// i mesi la cui somma supera 2,5 volte il 97° percentile non entrano nella scala e le loro barre vengono tagliate.
+function clippedScale(view) {
+  const n = view.months.length;
+  const pos = [], neg = [];
+  for (let i = 0; i < n; i++) {
+    let p = 0, q = 0;
+    for (const s of view.series) { const v = s.data[i]; if (isNum(v)) { if (v > 0) p += v; else q += v; } }
+    pos.push(p); neg.push(q);
+  }
+  const mag = pos.map((p, i) => Math.max(p, -neg[i]));
+  const sorted = mag.filter((x) => x > 0).sort((a, b) => a - b);
+  if (sorted.length < 12) return null;
+  const ref = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.97))];
+  const out = [];
+  let limit = 0;
+  mag.forEach((x, i) => { if (x > 2.5 * ref) out.push(view.months[i]); else limit = Math.max(limit, x); });
+  if (!out.length) return null;
+  const max = Math.ceil(limit * 1.12 * 2) / 2;                       // arrotonda a 0,5
+  return { max, out };
+}
+
 function buildOption(spec, view, absStart, el) {
   const tk = tokens();
   const n = view.months.length;
@@ -76,6 +98,10 @@ function buildOption(spec, view, absStart, el) {
   const legendW = view.series.reduce((a, x) => a + x.name.length * 7.4 + 52, 0);
   const legendRows = Math.max(1, Math.ceil(legendW / Math.max(260, width - 24)) + (width < 520 ? 1 : 0));
   const gridTop = 16 + legendRows * 26;
+  const clip = spec.clipOutliers ? clippedScale(view) : null;
+  const clipMsg = clip
+    ? `Scala ridotta: ${clip.out.map(fmtMonth).join(", ")} fuori scala (barre tagliate, valore reale nel tooltip)`
+    : null;
   return {
     animation: false,
     backgroundColor: "transparent",
@@ -121,10 +147,14 @@ function buildOption(spec, view, absStart, el) {
       },
     },
     yAxis: {
-      type: "value", min: spec.yMin, scale: false,
+      type: "value", min: clip ? -clip.max : spec.yMin, max: clip ? clip.max : undefined, scale: false,
       axisLabel: { color: tk.ink2, fontSize: 12, formatter: AXIS_FMT[spec.unit] },
       splitLine: { lineStyle: { color: tk.grid, width: 1, type: "solid" } }, axisLine: { show: false }, axisTick: { show: false },
     },
+    graphic: clipMsg && width >= 520 ? [{
+      type: "text", right: 14, top: gridTop + 2, z: 100,
+      style: { text: clipMsg, fill: tk.ink2, fontSize: 11, textAlign: "right" },
+    }] : undefined,
     series,
   };
 }
