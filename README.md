@@ -13,12 +13,13 @@ data/bilancio_mensile.csv ──► scripts/compute.py ──► site/data/repor
 ```
 
 - Storico 2017-01…2026-10 importato dall'Excel (`scripts/seed_from_xlsx.py`, fonte `excel_seed`).
-- Per ogni (mese, voce) **vince il rapporto più recente**; ogni cambiamento è in `data/revisioni_log.csv`.
+- Per ogni (mese, voce) **vince il rapporto più recente**: un PDF sovrascrive sempre i valori dell'Excel e quelli di
+  rapporti precedenti, mai quelli di rapporti successivi; ogni cambiamento è in `data/revisioni_log.csv`.
 - Tutti i calcoli sono in Python (`scripts/compute.py`); il sito legge solo il JSON.
 - `python -m scripts.validate` controlla 7 identità di bilancio (tolleranza 1 GWh). Le anomalie note dell'Excel
   sono in `data/known_exceptions.yml`.
 - `python -m scripts.confronto_excel` dimostra l'equivalenza coi calcoli dell'Excel → `docs/confronto_excel.md`.
-- Test: `pip install -r requirements.txt && pytest`.
+- Test (il confronto con l'Excel usa i valori originali, ricostruiti dal log delle revisioni): `pip install -r requirements.txt && pytest`.
 
 ## Attivare GitHub Pages
 
@@ -72,8 +73,11 @@ Provato su tre rapporti Terna (agosto 2026, gennaio 2021, gennaio 2018):
   quelli rivisti, quindi differiscono di poche decine di GWh (`data/confronto_pdf.csv`).
 - **Gennaio 2018**: le tabelle sono immagini, non testo: il parser non le legge (servirebbe OCR). Non serve per
   l'aggiornamento mensile, che riguarda solo rapporti nuovi.
-- Un PDF di un mese già presente nello storico Excel **non lo modifica**: viene solo confrontato
-  (`--forza` per sovrascrivere), perché l'Excel mescola valori originali e rivisti.
+- Il PDF di agosto 2026 è già stato acquisito: ha rivisto 11 valori di agosto 2025 (`data/revisioni_log.csv`).
+- Attenzione: un rapporto *vecchio* (es. gennaio 2021) sovrascriverebbe i valori dell'Excel, che per i mesi lontani sono
+  già rivisti da rapporti successivi (il PDF gen 2021 ha i valori originali, che differiscono di poche decine di GWh).
+  Per questo conviene caricare solo rapporti nuovi, oppure tutti i rapporti di un periodo (la regola per mese del rapporto
+  garantisce comunque che il più recente prevalga, in qualunque ordine li si carichi).
 
 ## Da verificare
 
