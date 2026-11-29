@@ -1,0 +1,12 @@
+mese,voce,valore_vecchio,valore_nuovo,fonte_vecchia,fonte_nuova,data
+2025-08,idrico_rinnovabile,3671.0,3630.0,excel_seed,pdf:2026-08,2026-11-29
+2025-08,termica,10889.0,10975.0,excel_seed,pdf:2026-08,2026-11-29
+2025-08,termica_biomasse,1073.0,1241.0,excel_seed,pdf:2026-08,2026-11-29
+2025-08,eolica,1494.0,1503.0,excel_seed,pdf:2026-08,2026-11-29
+2025-08,accumuli_produzione,120.0,121.0,excel_seed,pdf:2026-08,2026-11-29
+2025-08,produzione_totale_netta,21887.0,21942.0,excel_seed,pdf:2026-08,2026-11-29
+2025-08,accumuli_assorbimento,140.0,142.0,excel_seed,pdf:2026-08,2026-11-29
+2025-08,produzione_netta_consumo,21520.0,21573.0,excel_seed,pdf:2026-08,2026-11-29
+2025-08,fer,11792.0,11928.0,excel_seed,pdf:2026-08,2026-11-29
+2025-08,non_fer,9728.0,9645.0,excel_seed,pdf:2026-08,2026-11-29
+2025-08,richiesta,24730.0,24783.0,excel_seed,pdf:2026-08,2026-11-29
